@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Controle de Estoque</h3>
+
+<form action="{{ url_for('estoque.adicionar') }}" method="POST" class="row g-3 mt-3">
+    <div class="col-md-6">
+        <input class="form-control" name="nome" placeholder="Nome do produto" required>
+    </div>
+    <div class="col-md-3">
+        <input class="form-control" name="quantidade" placeholder="Quantidade" required>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-success w-100">Adicionar</button>
+    </div>
+</form>
+
+<hr>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th style="width: 120px;">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in produtos %}
+        <tr>
+            <td>{{ p.nome }}</td>
+            <td>{{ p.quantidade }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('estoque.excluir', id=p.id) }}">
+                    <button class="btn btn-danger btn-sm w-100">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
